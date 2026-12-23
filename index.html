@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mowlidharan A — AI Engineer</title>
+<meta name="description" content="Mowlidharan A — AI Engineer specializing in Generative AI, multi-agent orchestration, and agentic RAG platforms built for reliability and auditability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#efe8d8; --paper2:#e6dec9; --ink:#15130f; --mute:#6b6557; --line:#cfc6b0;
+  --sig:#ff4a1c; --blue:#2336d8; --green:#116b45; --card:#f7f2e5; --grid-alpha:.82;
+  --serif:'Fraunces',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+body.dark{
+  --paper:#15130e; --paper2:#1d1a14; --ink:#f1ead8; --mute:#a19986; --line:#3a352b;
+  --sig:#ff6a3d; --blue:#8c9bff; --green:#5cd6a0; --card:#1c1913; --grid-alpha:.70;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:14px;line-height:1.65;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;background-position:-1px -1px;
+  transition:background-color .35s ease,color .35s ease;
+  overflow-x:clip;
+}
+body::before{
+  content:'';position:fixed;inset:0;background:var(--paper);opacity:var(--grid-alpha);
+  z-index:0;pointer-events:none;transition:background-color .35s ease,opacity .35s ease;
+}
+.spotlight{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,25%),rgba(255,74,28,.065),transparent 65%);
+}
+body.dark .spotlight{
+  background:radial-gradient(560px circle at var(--mx,50%) var(--my,25%),rgba(255,106,61,.08),transparent 65%);
+}
+body>*:not(.spotlight){position:relative;z-index:1}
+a{color:inherit}
+mark{background:var(--sig);color:#fff;padding:0 3px;border-radius:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ---------- KEYFRAMES ---------- */
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes heroIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes traceDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes scanPulse{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes nowPing{0%{transform:scale(1);opacity:.85}100%{transform:scale(2.6);opacity:0}}
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* ---------- TOP BAR ---------- */
+.bar{position:sticky;top:0;z-index:40;background:var(--ink);color:var(--paper);font-size:12px}
+.bar .wrap{display:flex;align-items:center;gap:18px;height:46px;overflow:hidden;white-space:nowrap}
+.brand{color:var(--paper);font-weight:500;letter-spacing:.02em;text-decoration:none}
+.bar .sp{flex:1}
+.bar a.nav{text-decoration:none;opacity:.7;transition:opacity .2s,color .2s;position:relative;padding:3px 0}
+.bar a.nav:hover,.bar a.nav.active{opacity:1;color:var(--sig)}
+.bar a.nav::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sig);
+  transform:scaleX(0);transform-origin:left;transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.bar a.nav.active::after{transform:scaleX(1)}
+.bar button{
+  background:none;border:1px solid rgba(255,255,255,.45);color:inherit;font:inherit;
+  padding:3px 10px;cursor:pointer;border-radius:3px;
+  transition:border-color .2s,color .2s,background-color .2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.bar button:hover{border-color:var(--sig);color:var(--sig)}
+.bar .hm{display:inline}
+.progress-track{height:2px;width:100%;background:rgba(255,255,255,.08)}
+.progress-bar{height:100%;width:100%;background:var(--sig);transform:scaleX(0);transform-origin:left;will-change:transform}
+@media(max-width:760px){.bar .hm{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{padding:68px 0 56px;display:grid;grid-template-columns:1.15fr 1fr;gap:44px;align-items:start}
+.hero-left>*{opacity:0;animation:heroIn .65s cubic-bezier(.2,.8,.2,1) forwards}
+.hero-left .kicker{animation-delay:.04s}
+.hero-left h1{animation-delay:.12s}
+.hero-left .hero-sub{animation-delay:.18s}
+.hero-left .tagline{animation-delay:.24s}
+.hero-left .profile-line{animation-delay:.30s}
+.hero-left .meta{animation-delay:.36s}
+
+.kicker{
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+  margin-bottom:16px;
+}
+h1{
+  font-family:var(--serif);font-weight:900;font-size:clamp(50px,9vw,118px);
+  line-height:.88;letter-spacing:-.045em;font-variation-settings:"opsz" 144;
+}
+h1 i{color:var(--sig);font-weight:700;display:inline-block;transition:transform .25s ease}
+h1:hover i{transform:translateY(-4px) rotate(-6deg)}
+.hero-sub{
+  margin-top:16px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--sig);font-weight:500;
+}
+.tagline{font-family:var(--serif);font-size:clamp(20px,2.45vw,28px);line-height:1.25;margin:18px 0 16px;max-width:560px}
+.trace-word{position:relative;display:inline-block}
+.trace-word::after{
+  content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--sig);
+  transform:scaleX(0);transform-origin:left;
+  animation:traceDraw .85s cubic-bezier(.2,.8,.2,1) .55s forwards;
+}
+.profile-line{max-width:550px;color:var(--mute);font-size:13px;margin:0 0 20px;line-height:1.6}
+.meta{font-size:11.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meta span{
+  border:1px solid var(--ink);padding:3px 10px;background:var(--card);color:var(--ink);
+  box-shadow:2px 2px 0 var(--line);
+  transition:transform .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.meta span:hover{
+  transform:translate(-2px,-2px);border-color:var(--sig);color:var(--sig);box-shadow:4px 4px 0 var(--ink);
+}
+
+/* ---------- ASK PANEL ---------- */
+.ask{
+  background:var(--card);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);
+  padding:22px;opacity:1;
+  transition:box-shadow .28s ease,border-color .28s ease;
+}
+.ask:focus-within{box-shadow:9px 9px 0 var(--sig)}
+.ask-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ask h2{font-family:var(--serif);font-size:24px;line-height:1.1;margin-bottom:4px}
+.status-pill{
+  font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);white-space:nowrap;
+}
+.ask .hint{color:var(--mute);font-size:12px;margin-bottom:14px}
+.ask form{display:flex;gap:8px}
+.ask input{
+  flex:1;min-width:0;font:inherit;padding:11px 12px;border:2px solid var(--ink);
+  background:var(--paper);color:var(--ink);outline:none;border-radius:0;transition:border-color .2s;
+}
+.ask input:focus{border-color:var(--sig)}
+.btn{
+  font:inherit;font-weight:500;padding:11px 16px;border:2px solid var(--ink);
+  background:var(--ink);color:var(--paper);cursor:pointer;
+  transition:transform .16s ease,background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+}
+.btn:hover{background:var(--sig);border-color:var(--sig);color:#fff;transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(0,0);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.qs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.q{
+  font:inherit;font-size:11.5px;padding:4px 10px;border:1px dashed var(--mute);
+  background:none;color:var(--ink);cursor:pointer;border-radius:99px;
+  transition:border-color .18s,color .18s,background-color .18s,transform .15s;
+}
+.q:hover{border-style:solid;border-color:var(--sig);color:var(--sig);transform:translateY(-1px)}
+.q.active{border-style:solid;border-color:var(--sig);background:var(--sig);color:#fff}
+#res{min-height:60px}
+.trace-pipe{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--mute);padding:10px 0 4px;flex-wrap:wrap}
+.trace-step{padding:2px 7px;border:1px solid var(--line);background:var(--paper);transition:.2s}
+.trace-step.on{border-color:var(--sig);color:var(--sig);background:rgba(255,74,28,.08)}
+.trace-step.done{border-color:var(--blue);color:var(--blue)}
+.trace-bar{
+  height:3px;width:100%;margin-top:8px;
+  background:linear-gradient(90deg,var(--line),var(--sig),var(--blue),var(--line));
+  background-size:200% 100%;animation:scanPulse .95s linear infinite;
+}
+.stat{font-size:11px;color:var(--mute);margin:6px 0 10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.intent-tag{color:var(--green);font-weight:500}
+.intent-tag.muted{color:var(--blue)}
+.hit{border-top:1px solid var(--line);padding:10px 0;opacity:0;animation:up .36s cubic-bezier(.2,.8,.2,1) forwards}
+.hit .src{display:flex;justify-content:space-between;font-size:11px;color:var(--blue);margin-bottom:4px;gap:10px}
+.hit p{font-size:12.8px;line-height:1.55}
+.rel{height:5px;background:var(--line);margin-top:7px;overflow:hidden}
+.rel b{display:block;height:100%;background:var(--sig);width:0;transition:width .75s cubic-bezier(.2,.8,.2,1)}
+.reply-card{
+  border:1.5px solid var(--green);background:rgba(17,107,69,.06);padding:12px 13px;
+  font-size:12.8px;line-height:1.55;animation:up .32s both;
+}
+.reply-card.soft{
+  border-color:var(--line);border-style:dashed;background:var(--paper);color:var(--ink);
+}
+.reply-card strong{color:var(--green)}
+.reply-card.soft strong{color:var(--sig)}
+.query-echo{
+  display:inline-block;padding:0 5px;background:rgba(255,74,28,.12);color:var(--sig);
+  border-radius:2px;font-weight:500;
+}
+.reply-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.reply-actions a,.reply-actions button{
+  font:inherit;font-size:11px;padding:3px 9px;border:1px solid var(--ink);background:var(--paper);
+  color:var(--ink);text-decoration:none;cursor:pointer;border-radius:3px;transition:.15s;
+}
+.reply-actions a:hover,.reply-actions button:hover{border-color:var(--sig);color:var(--sig)}
+
+/* ---------- MARQUEE TICKER ---------- */
+.ticker{
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);
+  background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:10px 0;
+}
+.ticker-track{display:inline-flex;gap:38px;animation:marquee 32s linear infinite;padding-right:38px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{display:inline-flex;align-items:center;gap:38px}
+.ticker i{color:var(--sig);font-style:normal}
+
+/* ---------- SECTIONS ---------- */
+section{padding:72px 0;border-bottom:2px solid var(--ink)}
+section:last-of-type{border-bottom:0}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.sh .n{font-size:12px;color:var(--sig);border:1.5px solid var(--sig);padding:1px 8px;border-radius:99px}
+h2.t{font-family:var(--serif);font-weight:900;font-size:clamp(32px,5vw,56px);letter-spacing:-.03em;line-height:1}
+.lead{color:var(--mute);max-width:640px;margin:10px 0 28px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- WATERFALL ---------- */
+.wf-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 14px;flex-wrap:wrap}
+.wf-legend{display:flex;gap:14px;font-size:11px;color:var(--mute);align-items:center;flex-wrap:wrap}
+.wf-legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.axis{position:relative;height:24px;margin-left:276px;border-bottom:2px solid var(--ink);font-size:11px;color:var(--mute)}
+.axis span{position:absolute;bottom:4px;transform:translateX(-50%);white-space:nowrap}
+.axis span.first{transform:translateX(0)}
+.axis span.last{transform:translateX(-100%)}
+.wf-body{position:relative}
+.now-line{position:absolute;top:0;bottom:0;right:0;width:2px;background:var(--sig);pointer-events:none;z-index:3;opacity:.7}
+.now-line::before{content:'';position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--sig)}
+.now-line::after{content:'';position:absolute;top:-5px;left:-4px;width:10px;height:10px;border-radius:50%;border:2px solid var(--sig);animation:nowPing 2s ease-out infinite}
+.row{
+  display:grid;grid-template-columns:260px 1fr;gap:16px;padding:18px 0;
+  border-bottom:1px solid var(--line);align-items:center;
+}
+.row:last-of-type{border-bottom:1.5px solid var(--ink)}
+.row .lab b{display:block;font-family:var(--serif);font-size:20px;line-height:1.15}
+.row .lab .role{display:block;color:var(--sig);font-size:11.5px;margin-top:3px;font-weight:500}
+.track{
+  position:relative;height:38px;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(100%/6 - 1px),var(--line) calc(100%/6 - 1px) calc(100%/6));
+}
+.span{
+  position:absolute;top:3px;bottom:3px;background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;padding:0 10px;
+  font-size:10.5px;line-height:1;white-space:nowrap;letter-spacing:.01em;
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .85s cubic-bezier(.2,.8,.2,1);
+}
+.span.anchor-right{left:auto!important;right:0;min-width:max-content;transform-origin:right}
+.span.min-fit{min-width:max-content}
+.in .span{transform:scaleX(1)}
+.row.current .span{background:var(--sig);color:#fff}
+
+/* ---------- SKILLS ---------- */
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:26px}
+.sg h4{font-family:var(--serif);font-size:18px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px}
+.sk{
+  display:block;width:100%;font-size:13px;padding:6px 4px;
+  border-bottom:1px dotted var(--line);color:var(--ink);
+  transition:padding-left .18s ease,color .18s ease;
+}
+.sk:hover{padding-left:10px;color:var(--sig)}
+
+/* ---------- CASE FILES (ANIMATED & RESPONSIVE) ---------- */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;
+}
+.fbtn{
+  font:inherit;font-size:12px;padding:6px 14px;border:1.5px solid var(--ink);
+  background:var(--card);color:var(--ink);cursor:pointer;border-radius:99px;
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .18s ease,box-shadow .18s ease;
+  white-space:nowrap;
+}
+.fbtn:hover{transform:translateY(-2px);border-color:var(--sig);color:var(--sig);box-shadow:0 4px 0 var(--line)}
+.fbtn.on{background:var(--ink);color:var(--paper);transform:translateY(-1px);box-shadow:0 3px 0 var(--sig)}
+.pg{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start;
+}
+.case{
+  background:var(--card);border:2px solid var(--ink);padding:24px;cursor:pointer;
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s cubic-bezier(.2,.8,.2,1),border-color .24s ease;
+  position:relative;display:flex;flex-direction:column;overflow:hidden;
+}
+.case::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sig);
+  transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.case:hover::before,.case.open::before{transform:scaleX(1)}
+.case.anim-in{animation:cardIn .42s cubic-bezier(.2,.8,.2,1) both}
+.case.hide{display:none}
+.case:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--ink)}
+.case.open{border-color:var(--sig);box-shadow:8px 8px 0 var(--ink)}
+.case .id{
+  font-size:11px;color:var(--sig);letter-spacing:.12em;display:flex;align-items:center;gap:8px;
+}
+.case h3{font-family:var(--serif);font-size:25px;line-height:1.12;margin:8px 0 10px;padding-right:28px}
+.case p{color:var(--mute);font-size:13px;line-height:1.6}
+.case .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.2,.8,.2,1)}
+.case.open .more{grid-template-rows:1fr}
+.case .more-inner{overflow:hidden}
+.case .more-inner>div{
+  padding-top:14px;color:var(--ink);font-size:13px;line-height:1.65;
+  opacity:0;transform:translateY(6px);transition:opacity .3s ease .08s,transform .3s ease .08s;
+}
+.case.open .more-inner>div{opacity:1;transform:none}
+.case .res{
+  font-family:var(--serif);font-weight:900;font-size:22px;color:var(--sig);
+  display:block;margin-top:12px;letter-spacing:-.01em;
+}
+.case .case-link{
+  display:inline-flex;align-items:center;gap:5px;margin-top:12px;font-size:12px;
+  color:var(--blue);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;
+  transition:color .18s ease;
+}
+.case .case-link:hover{color:var(--sig)}
+.case-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:12px;
+  margin-top:auto;padding-top:16px;border-top:1px dotted var(--line);flex-wrap:wrap;
+}
+.case .tg{font-size:11px;color:var(--blue);line-height:1.45;flex:1;min-width:180px}
+.case .toggle-hint{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);
+  white-space:nowrap;transition:color .2s ease;
+}
+.case:hover .toggle-hint,.case.open .toggle-hint{color:var(--sig)}
+.case .pm{
+  position:absolute;top:20px;right:20px;font-size:22px;line-height:1;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),color .2s ease;
+}
+.case.open .pm{transform:rotate(45deg);color:var(--sig)}
+
+/* ---------- EDU ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.box{
+  border:2px solid var(--ink);padding:22px;background:var(--card);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.box:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.box h3{font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.box li{list-style:none;padding:6px 0;border-bottom:1px dotted var(--line)}
+.box li:last-child{border-bottom:0}
+.box li::before{content:'→ ';color:var(--sig)}
+
+/* ---------- CONTACT ---------- */
+.end{text-align:center;padding:90px 0}
+.ok{
+  font-family:var(--serif);font-weight:900;font-size:clamp(60px,15vw,186px);
+  line-height:.85;letter-spacing:-.05em;transition:transform .12s linear;
+}
+.ok i{color:var(--sig)}
+.end p{margin:20px auto 28px;color:var(--mute);max-width:520px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+footer{border-top:2px solid var(--ink);padding:20px 0;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);
+  background:var(--sig);color:#fff;padding:9px 18px;z-index:50;
+  border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  transition:transform .28s cubic-bezier(.2,.8,.2,1);font-size:12.5px;
+}
+#toast.show{transform:translate(-50%,0)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:42px;gap:30px}
+  .two{grid-template-columns:1fr}
+  .axis{margin-left:0}
+  .row{grid-template-columns:1fr;gap:8px;padding:14px 0}
+  .now-line{display:none}
+  .spotlight{display:none}
+}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  .bar .wrap{height:46px;gap:10px}
+  .bar button{padding:4px 8px;font-size:11px}
+  .kicker{margin-bottom:12px;font-size:10.5px;letter-spacing:.1em}
+  h1{font-size:clamp(40px,12vw,54px);line-height:.92;letter-spacing:-.04em}
+  .hero-sub{font-size:10.5px;letter-spacing:.07em;margin-top:12px}
+  .hero{padding:26px 0 32px;gap:24px}
+  .tagline{font-size:19px;line-height:1.34;margin:14px 0 12px}
+  .profile-line{font-size:12px;margin:0 0 14px}
+  .meta{font-size:10.5px;gap:6px}
+  .meta span{padding:2px 8px}
+  .ask{padding:15px;box-shadow:5px 5px 0 var(--ink)}
+  .ask h2{font-size:21px}
+  .ask .hint{font-size:11.5px;line-height:1.5;margin-bottom:12px}
+  .ask form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+  .ask input{height:46px;padding:9px 10px;font-size:13px}
+  .ask .btn{height:46px;padding:9px 12px;font-size:13px}
+  .qs{gap:5px;margin:10px 0}
+  .q{font-size:11px;padding:5px 9px}
+  .axis{height:24px}
+  .axis span{font-size:9.5px}
+  .axis span.hide-sm{display:none}
+  .track{height:40px}
+  .span{font-size:9.5px;padding:0 7px}
+  .filter-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .filter-bar::-webkit-scrollbar{display:none}
+  .pg{grid-template-columns:1fr;gap:18px}
+  .case{padding:18px}
+  .case:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+  .case h3{font-size:22px}
+  .links{flex-direction:column}
+  .links .btn{width:100%;text-align:center}
+  footer .wrap{justify-content:center;text-align:center}
+  section{padding:52px 0}
+  .end{padding:64px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.hero-left>*,.ask,.hit,.reply-card,.case .more-inner>div{opacity:1!important;transform:none!important}
+  .span,.trace-word::after,.progress-bar{transform:scaleX(1)!important}
+}
+
+/* ---------- ENHANCED MOTION ---------- */
+@keyframes letterPop{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes askIdle{0%,100%{box-shadow:8px 8px 0 var(--ink)}50%{box-shadow:10px 10px 0 var(--ink)}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes colIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes subShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes tickerEdgeFade{0%,100%{opacity:.95}}
+
+h1 i{animation:letterPop 4.8s ease-in-out 1.2s infinite}
+.hero-sub{
+  background:linear-gradient(90deg,var(--sig),var(--blue),var(--sig));
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:heroIn .65s cubic-bezier(.2,.8,.2,1) .18s forwards, subShimmer 6s linear infinite;
+}
+.ask{opacity:1;animation:heroIn .65s cubic-bezier(.2,.8,.2,1) .16s backwards}
+.ask:focus-within{opacity:1;transform:none;box-shadow:10px 10px 0 var(--sig);border-color:var(--sig)}
+
+.row{opacity:0;transform:translateX(-14px)}
+.in .row{animation:rowIn .55s cubic-bezier(.2,.8,.2,1) forwards}
+.in .row:nth-child(2){animation-delay:.05s}
+.in .row:nth-child(3){animation-delay:.14s}
+.in .row:nth-child(4){animation-delay:.23s}
+.in .row:nth-child(5){animation-delay:.32s}
+
+.sg>div{opacity:0}
+.in .sg>div{animation:colIn .55s cubic-bezier(.2,.8,.2,1) forwards}
+.in .sg>div:nth-child(2){animation-delay:.08s}
+.in .sg>div:nth-child(3){animation-delay:.16s}
+.in .sg>div:nth-child(4){animation-delay:.24s}
+.in .sg>div:nth-child(5){animation-delay:.32s}
+
+.two .box{opacity:0}
+.in .two .box{animation:colIn .58s cubic-bezier(.2,.8,.2,1) forwards}
+.in .two .box:nth-child(2){animation-delay:.12s}
+
+.ok{will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .hero-sub{background:none;color:var(--sig);-webkit-background-clip:unset;background-clip:unset}
+  .row,.sg>div,.two .box{opacity:1!important;transform:none!important}
+}
+
+
+/* ---------- SAFE RICH MOTION (ZERO OPACITY TRAPS) ---------- */
+@keyframes gridDrift{0%{background-position:0 0,0 0}100%{background-position:48px 48px,48px 48px}}
+@keyframes chipPop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes titleUnderline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes btnSheen{0%{left:-100%}100%{left:140%}}
+@keyframes askPulseRing{0%,100%{box-shadow:8px 8px 0 var(--ink)}50%{box-shadow:11px 11px 0 var(--sig)}}
+@keyframes badgePulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+body{animation:gridDrift 18s linear infinite}
+.ask{position:relative;transition:box-shadow .25s ease,border-color .25s ease,transform .25s ease}
+.ask:hover{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--ink)}
+.ask:focus-within{transform:translate(-2px,-2px);box-shadow:10px 10px 0 var(--sig);border-color:var(--sig)}
+.status-pill{animation:badgePulse 2.8s ease-in-out infinite}
+
+.qs .q{animation:chipPop .42s cubic-bezier(.2,.8,.2,1) backwards}
+.qs .q:nth-child(1){animation-delay:.30s}
+.qs .q:nth-child(2){animation-delay:.36s}
+.qs .q:nth-child(3){animation-delay:.42s}
+.qs .q:nth-child(4){animation-delay:.48s}
+.qs .q:nth-child(5){animation-delay:.54s}
+.qs .q:nth-child(6){animation-delay:.60s}
+
+.btn{position:relative;overflow:hidden}
+.btn::after{
+  content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),transparent);
+  transform:skewX(-20deg);pointer-events:none;
+}
+.btn:hover::after{animation:btnSheen .6s ease}
+
+.sh{position:relative}
+h2.t{position:relative;display:inline-block}
+h2.t::after{
+  content:'';position:absolute;left:0;right:0;bottom:-6px;height:3px;background:var(--sig);
+  transform:scaleX(0);transform-origin:left;transition:transform .75s cubic-bezier(.2,.8,.2,1) .15s;
+}
+.in h2.t::after{transform:scaleX(1)}
+
+.row:hover .span{filter:brightness(1.12);transition:transform .2s ease,filter .2s ease}
+.box{position:relative;overflow:hidden}
+.box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.box:hover::before{transform:scaleX(1)}
+
+@media(prefers-reduced-motion:reduce){
+  body{animation:none!important}
+  .status-pill,.qs .q,.btn:hover::after{animation:none!important}
+  h2.t::after{transform:scaleX(1)!important}
+}
+
+</style>
+</head>
+<body>
+<div class="spotlight" aria-hidden="true"></div>
+
+<div class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Mowlidharan A</a>
+    <span class="sp"></span>
+    <a class="nav hm" href="#ask">ask</a>
+    <a class="nav hm" href="#career">career</a>
+    <a class="nav hm" href="#stack">stack</a>
+    <a class="nav hm" href="#cases">cases</a>
+    <a class="nav" href="#end">contact</a>
+    <button id="theme" type="button" aria-pressed="false" aria-label="Toggle light and dark theme">☀ paper</button>
+  </div>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="prog"></div></div>
+</div>
+
+<div class="wrap">
+<header class="hero" id="top">
+  <div class="hero-left">
+    <div class="kicker">Chennai, India · Machine Learning Engineer - L2 @ Comcast</div>
+    <h1>Mowlidharan <i>A</i></h1>
+    <div class="hero-sub">Generative AI · Multi-Agent Orchestration · Agentic RAG Platforms</div>
+    <p class="tagline">I engineer production AI systems you can <span class="trace-word">trace</span>, audit, and run in regulated environments.</p>
+    <p class="profile-line">Focused on stateful agent workflows, precision retrieval, and high-concurrency Python backends across legal, financial, and healthcare domains.</p>
+
+  </div>
+
+  <div class="ask" id="ask">
+    <div class="ask-head">
+      <h2>Ask Mowlidharan</h2>
+      <span class="status-pill">browser-only</span>
+    </div>
+    <div class="hint">Local, zero-backend RAG guide. Say hello or query public projects, stack, education, or contact.</div>
+    <form id="qf">
+      <input id="qi" placeholder="Say hello or ask about RAG, agents, stack..." autocomplete="off" aria-label="Ask a question" required>
+      <button class="btn" type="submit">Ask</button>
+    </form>
+    <div class="qs" id="qs"></div>
+    <div id="res" aria-live="polite"></div>
+  </div>
+</header>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Generative AI <i>◆</i> Multi-Agent Orchestration <i>◆</i> Agentic RAG Platforms <i>◆</i> Air-Gapped GenAI <i>◆</i> Guardrails &amp; Traceability <i>◆</i> Async FastAPI <i>◆</i> MCP &amp; Tool Calling <i>◆</i></span>
+    <span>Generative AI <i>◆</i> Multi-Agent Orchestration <i>◆</i> Agentic RAG Platforms <i>◆</i> Air-Gapped GenAI <i>◆</i> Guardrails &amp; Traceability <i>◆</i> Async FastAPI <i>◆</i> MCP &amp; Tool Calling <i>◆</i></span>
+  </div>
+</div>
+
+<section id="career"><div class="wrap reveal">
+  <div class="sh"><span class="n">01</span><h2 class="t">Career timeline</h2></div>
+  <div class="wf-head">
+    <span style="color:var(--mute);font-size:12px">Nov 2023 → Present</span>
+    <div class="wf-legend">
+      <span><i style="background:var(--sig)"></i>current</span>
+    </div>
+  </div>
+  <div class="axis" id="axis"></div>
+  <div class="wf-body" id="rows">
+    <div class="now-line" aria-hidden="true" title="Present"></div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap reveal">
+  <div class="sh"><span class="n">02</span><h2 class="t">Stack</h2></div>
+  <p class="lead">Core languages, frameworks, model providers, data stores and cloud tooling.</p>
+  <div class="sg" id="sg"></div>
+</div></section>
+
+<section id="cases"><div class="wrap reveal">
+  <div class="sh"><span class="n">03</span><h2 class="t">Case files</h2></div>
+  <p class="lead">Public engineering projects and proofs of concept. Filter by domain or expand a file for architecture, stack, and outcomes.</p>
+  <div class="filter-bar" id="filters"></div>
+  <div class="pg" id="pg"></div>
+</div></section>
+
+<section id="edu"><div class="wrap reveal">
+  <div class="sh"><span class="n">04</span><h2 class="t">Foundations</h2></div>
+  <div class="two" style="margin-top:26px">
+    <div class="box">
+      <h3>B.E. Computer Science and Engineering</h3>
+      <p style="color:var(--mute)">Kongunadu College of Engineering and Technology, Tiruchirappalli<br>2019 – 2023 · CGPA 8.32 / 10</p>
+    </div>
+    <div class="box">
+      <h3>Certifications</h3>
+      <ul>
+        <li>Generative AI with LLMs — DeepLearning.AI</li>
+        <li>Deep Learning — NVIDIA</li>
+        <li>AI and Machine Learning — GUVI (IIT Madras)</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="end" class="end"><div class="wrap reveal">
+  <div class="ok">LET'S <i>TALK</i></div>
+  <p>Building production agents, RAG pipelines, or regulated GenAI systems? Let's connect.</p>
+  <div class="links">
+    <a class="btn" href="mailto:mowlidharanarumugam@gmail.com" style="text-decoration:none">mowlidharanarumugam@gmail.com</a>
+    <button class="btn ghost" id="copy" type="button">Copy email</button>
+    <a class="btn ghost" href="tel:+918056714494" style="text-decoration:none">+91 80567 14494</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/mowlidharan07" target="_blank" rel="noopener noreferrer" style="text-decoration:none">LinkedIn ↗</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap" style="justify-content:center"><span>© <span id="yr"></span> Mowlidharan A</span></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastTimer;
+const toast=m=>{
+  const t=$('#toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+};
+$('#yr').textContent=new Date().getFullYear();
+
+/* ---------- THEME ---------- */
+const syncThemeBtn=()=>{
+  const dark=document.body.classList.contains('dark');
+  $('#theme').setAttribute('aria-pressed',dark?'true':'false');
+  $('#theme').textContent=dark?'☾ ink':'☀ paper';
+};
+if(localStorage.getItem('portfolio-theme')==='dark')document.body.classList.add('dark');
+syncThemeBtn();
+$('#theme').onclick=()=>{
+  document.body.classList.toggle('dark');
+  localStorage.setItem('portfolio-theme',document.body.classList.contains('dark')?'dark':'light');
+  syncThemeBtn();
+};
+
+/* ---------- AMBIENT SPOTLIGHT (DESKTOP) ---------- */
+const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.matchMedia('(pointer: fine)').matches && !reducedMotion()){
+  document.addEventListener('pointermove',e=>{
+    document.documentElement.style.setProperty('--mx',e.clientX+'px');
+    document.documentElement.style.setProperty('--my',e.clientY+'px');
+  },{passive:true});
+}
+
+/* ---------- ROTATING INPUT PLACEHOLDER ---------- */
+const placeholders=[
+  'Say hello...',
+  'Which RAG projects are public?',
+  'What stack does he use?',
+  'Ask about Docker, Azure, or Rust...',
+  'How can I reach him?'
+];
+let phIdx=0;
+setInterval(()=>{
+  const inp=$('#qi');
+  if(inp && document.activeElement!==inp && !inp.value){
+    phIdx=(phIdx+1)%placeholders.length;
+    inp.placeholder=placeholders[phIdx];
+  }
+},3200);
+
+/* ---------- COPY EMAIL ---------- */
+$('#copy').onclick=async()=>{
+  const email='mowlidharanarumugam@gmail.com';
+  try{
+    if(navigator.clipboard&&window.isSecureContext){
+      await navigator.clipboard.writeText(email);
+    }else{
+      const field=document.createElement('textarea');
+      field.value=email;field.style.position='fixed';field.style.opacity='0';
+      document.body.appendChild(field);field.select();
+      const copied=document.execCommand('copy');field.remove();
+      if(!copied)throw new Error('Copy unavailable');
+    }
+    toast('Email copied');
+  }catch{
+    toast(email);
+  }
+};
+
+/* ---------- SCROLL PROGRESS + NAV SPY ---------- */
+const navLinks=$$('.bar a.nav[href^="#"]');
+const sections=navLinks.map(a=>$(a.getAttribute('href'))).filter(Boolean);
+const updateScroll=()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const pct=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;
+  $('#prog').style.transform=`scaleX(${pct})`;
+  let current='ask';
+  for(const sec of sections){
+    if(window.scrollY>=sec.offsetTop-150)current=sec.id;
+  }
+  navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current));
+  const okEl=$('.ok');
+  if(okEl && !reducedMotion()){
+    const rect=okEl.getBoundingClientRect();
+    const offset=Math.max(-28,Math.min(28,(rect.top-window.innerHeight*0.65)*0.06));
+    okEl.style.transform=`translateY(${offset.toFixed(1)}px)`;
+  }
+};
+window.addEventListener('scroll',updateScroll,{passive:true});
+updateScroll();
+
+/* ---------- DATA (PUBLIC & NDA-SAFE) ---------- */
+const TOTAL_MONTHS=38;
+const jobs=[
+ {id:'adshi5',name:'Adshi5.com',role:'Junior Python Developer',label:"Nov '23 – May '24",s:0,e:7,current:false,cls:'min-fit'},
+ {id:'mavdero',name:'Mavdero Techservices',role:'AI Engineer',label:"Aug '24 – Aug '25",s:9,e:21,current:false},
+ {id:'resulticks',name:'Resulticks',role:'Software Engineer – Data Science',label:"Aug '25 – Jul '26",s:21,e:33,current:false},
+ {id:'comcast',name:'Comcast',role:'Machine Learning Engineer - L2',label:"Aug '26 – Present",s:33,e:38,current:true,cls:'anchor-right'}
+];
+
+const projects=[
+ {id:'CASE-01',name:'Financial Analytics Chatbot',cat:'Multi-Agent',
+  tg:'Python · LangGraph · Ollama · LangChain · FastAPI · Pandas · SQL · MCP',
+  p:'Multi-agent analytics chatbot that turns natural-language financial queries into structured stakeholder reports.',
+  more:'Specialized agents orchestrate dataset exploration, statistical analysis, visualization recommendations, and Q&A over structured data—producing repeatable, executive-ready reports without manual SQL or spreadsheet assembly.'},
+ {id:'CASE-02',name:'Legal Document Auditor',cat:'RAG',
+  tg:'Python · LlamaIndex · Microsoft Azure · FastAPI · RAG',
+  p:'End-to-end contract comparison and auditing pipeline built natively on the Microsoft Azure ecosystem.',
+  more:'Combines clause-level chunking, dense retrieval, and semantic similarity scoring to flag subtle revisions across multi-version legal agreements with an auditable review trail.',res:'94% accuracy · −60% review effort'},
+ {id:'CASE-03',name:'Legal Invoice Extractor & Q&A',cat:'Extraction',
+  tg:'Python · Azure Document Intelligence · FastAPI · RAG · Q&A',
+  p:'Layout-aware invoice extraction service with grounded Q&A and structured Excel export for legal operations.',
+  more:'Parses tables and line items from variable-format invoices, exposes natural-language Q&A grounded strictly in extracted records, and exports finance-ready spreadsheets—eliminating 85% of manual data entry.',res:'10 min → under 1 min'},
+ {id:'CASE-04',name:'Blockchain-Secured RAG (PoC)',cat:'Security',
+  tg:'Python · RAG · SHA-256 · Signed Ledger · LLM · Cybersecurity',
+  p:'Integrity-verification proof of concept that authenticates retrieved RAG chunks before LLM generation.',
+  more:'Every ingested chunk is hashed with SHA-256 and recorded on a signed, append-only ledger. At query time, modified or poisoned chunks are rejected before context injection, with a repair workflow to restore trusted sources.',
+  link:'https://lnkd.in/p/gzf9tfHN',linkLabel:'Read technical post'}
+];
+
+const skills={
+ 'Backend':['Python','FastAPI','Flask','REST APIs','Async Programming','Microservices Architecture','SQL'],
+ 'GenAI & Agents':['LangGraph','LangChain','LlamaIndex','RAG','Multi-Agent Orchestration','HNSW Indexing','Reranking','Chunking Strategies','Function Calling','MCP','A2A','Guardrails','LLM Evaluation'],
+ 'Models':['OpenAI','Azure OpenAI','Gemini','Vertex AI','Groq','Ollama','Hugging Face'],
+ 'Data stores':['Qdrant','ChromaDB','LanceDB','DuckDB','Azure Cosmos DB','MongoDB','MySQL'],
+ 'Cloud & DevOps':['Azure AI Search','Azure Document Intelligence','Azure Blob Storage','GCP Vertex AI','Docker','Git','GitHub Actions','CI/CD Pipelines']
+};
+
+/* ---------- PUBLIC-ONLY CHUNKS ---------- */
+const chunks=[
+ ['Profile · Summary','Mowlidharan A is a Machine Learning Engineer - L2 at Comcast in Chennai, India, specializing in Generative AI, multi-agent orchestration, agentic RAG platforms, and air-gapped LLM systems across legal, financial, and healthcare domains.'],
+ ['Career · Comcast','Machine Learning Engineer - L2 at Comcast (Aug 2026 – Present). Proprietary employer architectures and internal metrics are intentionally kept confidential.'],
+ ['Career · Timeline','Public role chronology: Adshi5.com (Nov 2023 – May 2024), Mavdero Techservices (Aug 2024 – Aug 2025), Resulticks (Aug 2025 – Jul 2026), and Comcast (Aug 2026 – Present).'],
+ ['Confidentiality','Specific employer work, internal architectures, and production metrics are omitted from this public site to respect confidentiality. High-level engineering patterns are open for discussion live.'],
+ ['CASE-01 · Financial Analytics Chatbot','Multi-agent analytics chatbot that turns natural-language financial queries into structured stakeholder reports using LangGraph, Ollama, LangChain, FastAPI, Pandas, SQL, and MCP.'],
+ ['CASE-02 · Legal Document Auditor','End-to-end contract comparison and auditing pipeline built natively on Microsoft Azure using LlamaIndex, FastAPI, and RAG. Achieved 94% accuracy and 60% reduction in manual review effort.'],
+ ['CASE-03 · Legal Invoice Extractor & Q&A','Layout-aware legal invoice extraction with grounded Q&A and Excel export using Azure Document Intelligence, FastAPI, and RAG. Eliminated 85% of manual data entry and reduced processing from 10 min to under 1 min.'],
+ ['CASE-04 · Blockchain-Secured RAG (PoC)','Security proof of concept using SHA-256 chunk fingerprinting and a signed, append-only ledger to reject modified or poisoned RAG chunks before LLM generation.'],
+ ['Stack · Backend & APIs','Backend stack: Python, FastAPI, Flask, REST APIs, Async Programming, Microservices Architecture, and SQL.'],
+ ['Stack · GenAI & Agents','GenAI and agentic stack: LangGraph, LangChain, LlamaIndex, RAG, Multi-Agent Orchestration, HNSW Indexing, Reranking, Chunking Strategies, Function Calling, MCP, A2A, Guardrails, and LLM Evaluation.'],
+ ['Stack · Models','Model providers and serving: OpenAI, Azure OpenAI, Gemini, Vertex AI, Groq, Ollama, and Hugging Face.'],
+ ['Stack · Data & Cloud','Data stores: Qdrant, ChromaDB, LanceDB, DuckDB, Azure Cosmos DB, MongoDB, MySQL. Cloud & DevOps: Azure AI Search, Azure Document Intelligence, Azure Blob Storage, GCP Vertex AI, Docker, Git, GitHub Actions, and CI/CD Pipelines.'],
+ ['Education','B.E. Computer Science and Engineering, Kongunadu College of Engineering and Technology, Tiruchirappalli (2019 – 2023), CGPA 8.32 / 10.'],
+ ['Certifications','Generative AI with LLMs (DeepLearning.AI), Deep Learning (NVIDIA), and AI and Machine Learning (GUVI / IIT Madras).']
+];
+
+const STOP=new Set('a an the of to in on for and or with is are was were be do did does how what which who why when you your he his my me i it this that at by from as about tell any can'.split(' '));
+const SYN={
+  agent:'multi-agent langgraph orchestration',agents:'multi-agent langgraph orchestration',agentic:'multi-agent langgraph orchestration',
+  genai:'generative multi-agent rag',generative:'genai multi-agent rag',
+  focus:'multi-agent rag air-gapped guardrails',area:'multi-agent rag air-gapped guardrails',
+  private:'confidential nda omitted internal',confidential:'confidential nda omitted internal',nda:'confidential nda omitted internal',description:'confidential nda omitted internal',details:'confidential nda omitted internal',resulticks:'career timeline confidential',mavdero:'career timeline confidential',adshi5:'career timeline confidential',
+  search:'retrieval semantic rag',vector:'qdrant chromadb lancedb hnsw cosmos',database:'qdrant chromadb duckdb cosmos mongodb mysql',
+  ocr:'document invoice extraction',pdf:'document invoice extraction',
+  poisoning:'cybersecurity blockchain sha ledger rag',security:'cybersecurity blockchain sha ledger rag',
+  deploy:'ci cd github actions docker',devops:'ci cd github actions docker',cloud:'azure vertex gcp',
+  school:'education degree',degree:'education engineering',college:'education',cert:'certifications',certificate:'certifications',
+  legal:'contract clause invoice azure microsoft',contract:'clause legal comparison azure',finance:'financial chatbot report invoice excel',financial:'financial chatbot report',chatbot:'financial analytics chatbot report',report:'financial analytics chatbot report',microsoft:'azure legal auditor',poc:'blockchain secured rag security proof concept',
+  stack:'skills models data cloud',tools:'skills models data cloud',tech:'skills models data cloud',
+  experience:'career timeline summary',work:'career timeline confidential',case:'case files financial legal invoice blockchain',cases:'case files financial legal invoice blockchain',project:'case files financial legal invoice blockchain',projects:'case files financial legal invoice blockchain',files:'case files financial legal invoice blockchain',core:'stack backend genai models data cloud',backend:'python fastapi flask rest async microservices sql',mowli:'mowlidharan profile summary',mowlidharan:'profile summary'
+};
+const stem=w=>{
+  w=w.toLowerCase();
+  if(w.length>5&&w.endsWith('ing'))w=w.slice(0,-3);
+  else if(w.length>4&&w.endsWith('ed'))w=w.slice(0,-2);
+  else if(w.length>4&&w.endsWith('es'))w=w.slice(0,-2);
+  else if(w.length>3&&w.endsWith('s'))w=w.slice(0,-1);
+  return w;
+};
+const toks=s=>(s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>!STOP.has(w)).map(stem);
+const docs=chunks.map(c=>toks(c[1]+' '+c[0]));
+const df={};docs.forEach(d=>new Set(d).forEach(t=>df[t]=(df[t]||0)+1));
+const idf=t=>Math.log(1+chunks.length/(df[t]||0.5));
+function retrieve(q){
+  const base=toks(q);
+  if(!base.length)return{hits:[],set:new Set()};
+  let exp=[...base];
+  (q.toLowerCase().match(/[a-z0-9]+/g)||[]).forEach(w=>{if(SYN[w])exp.push(...toks(SYN[w]))});
+  const w={};base.forEach(t=>w[t]=(w[t]||0)+1);exp.forEach(t=>{if(!w[t])w[t]=.45});
+  const max=Object.entries(w).reduce((a,[t,v])=>a+v*idf(t),0)||1;
+  const out=docs.map((d,i)=>{
+    const tf={};d.forEach(t=>tf[t]=(tf[t]||0)+1);
+    let s=0;for(const t in w)if(tf[t])s+=w[t]*idf(t)*(1+Math.log(tf[t]));
+    return{i,score:s/max/(1+Math.log(1+d.length/60))};
+  }).filter(r=>r.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  return{hits:out,set:new Set(Object.keys(w))};
+}
+const hl=(txt,set)=>txt.replace(/[A-Za-z0-9]+/g,x=>set.has(stem(x))&&!STOP.has(x.toLowerCase())?`<mark>${x}</mark>`:x);
+
+/* ---------- COMPREHENSIVE INTENT ROUTER ---------- */
+function detectIntent(raw){
+  const clean=raw.toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+  if(!clean || clean.length<2)return 'fallback';
+  if(/^(hi|hello|hey|hiya|yo|hola|namaste|vanakkam|good\s+(morning|afternoon|evening)|sup|hii+|heyy+)$/.test(clean) || /^(hi|hello|hey)\s+(there|mowli|mowlidharan)$/.test(clean))return 'greeting';
+  if(/\b(how are you|how r u|hows it going|what s up|whats up|are you real|are you a bot|are you ai|who made you|who built this)\b/.test(clean))return 'smalltalk';
+  if(/^(help|menu|commands|options|what can i ask|what can you do|topics|start)$/.test(clean))return 'help';
+  if(/^(thanks|thank you|thx|cheers|cool|nice|awesome|great|ok|okay|bye|goodbye|see ya|good job|super)$/.test(clean))return 'thanks';
+  if(/\b(who are you|about yourself|introduce|intro)\b/.test(clean))return 'about';
+  if(/\b(salary|ctc|compensation|pay|package|notice period|available|availability|open to work|freelance|remote|relocate)\b/.test(clean))return 'private';
+  if(/\b(contact|email|mail|phone|call|number|linkedin|hire|reach|connect|message)\b/.test(clean))return 'contact';
+  return 'rag';
+}
+
+const renderActions=items=>{
+  const html=items.map(it=>it.href
+    ? `<a href="${it.href}"${it.ext?' target="_blank" rel="noopener noreferrer"':''}>${it.label}</a>`
+    : `<button type="button" data-q="${esc(it.q)}">${esc(it.label)}</button>`).join('');
+  return `<div class="reply-actions">${html}</div>`;
+};
+
+let askSeq=0;
+function ask(q){
+  q=q.trim();if(!q)return;
+  const run=++askSeq;
+  const res=$('#res');
+  const intent=detectIntent(q);
+  const safeQ=esc(q.length>42?q.slice(0,42)+'…':q);
+
+  const wireBtns=()=>{
+    $$('.reply-actions button',res).forEach(b=>b.onclick=()=>{$('#qi').value=b.dataset.q;ask(b.dataset.q);});
+  };
+
+  const paint=()=>{
+    if(run!==askSeq)return;
+    const tIntent=performance.now();
+    const starter=[
+      {label:'Public projects',q:'Which RAG projects are public?'},
+      {label:'Tech stack',q:'What stack does he use?'},
+      {label:'Education',q:'Education & certs?'},
+      {label:'Contact',q:'How can I reach him?'}
+    ];
+
+    if(intent==='greeting'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag">intent: greeting</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card"><strong>Hey there!</strong> I'm Mowlidharan's browser-only portfolio guide. Ask about his <strong>public projects</strong>, <strong>tech stack</strong>, <strong>education</strong>, or how to get in touch.${renderActions(starter)}</div>`;
+      wireBtns();return;
+    }
+    if(intent==='smalltalk'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag">intent: smalltalk</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card">Doing great—thanks for stopping by! I'm a lightweight, zero-backend guide running right in your browser to keep this portfolio fast and honest.${renderActions(starter.slice(0,3))}</div>`;
+      wireBtns();return;
+    }
+    if(intent==='help'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag">intent: guide</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card">You can ask me about Mowlidharan's <strong>public case files</strong>, <strong>AI/backend stack</strong>, <strong>education &amp; certifications</strong>, <strong>why internal job details are hidden</strong>, or <strong>contact details</strong>.${renderActions(starter)}</div>`;
+      wireBtns();return;
+    }
+    if(intent==='thanks'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag">intent: closing</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card">Glad that helped! Feel free to browse the case files below or reach out anytime via email or LinkedIn.</div>`;
+      return;
+    }
+    if(intent==='about'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag">intent: bio</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card"><strong>Mowlidharan A</strong> is a Machine Learning Engineer - L2 at Comcast in Chennai, India, specializing in Generative AI, multi-agent orchestration, and agentic RAG platforms. Internal employer details are kept private; public PoCs are listed in Case Files.</div>`;
+      return;
+    }
+    if(intent==='private'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag muted">intent: not listed publicly</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card soft"><span class="query-echo">${safeQ}</span> isn't listed in this public portfolio. Ask Mowlidharan directly if you'd like to discuss details.${renderActions([
+          {label:'Send email ↗',href:'mailto:mowlidharanarumugam@gmail.com'},
+          {label:'LinkedIn ↗',href:'https://www.linkedin.com/in/mowlidharan07',ext:true}
+        ])}</div>`;
+      return;
+    }
+    if(intent==='contact'){
+      res.innerHTML=`<div class="stat"><span class="intent-tag">intent: contact</span><span>${(performance.now()-tIntent).toFixed(1)} ms</span></div>
+        <div class="reply-card">Reach Mowlidharan directly at <strong>mowlidharanarumugam@gmail.com</strong> or <strong>+91 80567 14494</strong>.${renderActions([
+          {label:'Send email ↗',href:'mailto:mowlidharanarumugam@gmail.com'},
+          {label:'LinkedIn ↗',href:'https://www.linkedin.com/in/mowlidharan07',ext:true}
+        ])}</div>`;
+      return;
+    }
+
+    const t0=performance.now();
+    const {hits,set}=retrieve(q);
+    const rms=(performance.now()-t0).toFixed(1);
+    if(intent==='fallback'||!hits.length||hits[0].score<.08){
+      res.innerHTML=`<div class="stat"><span class="intent-tag muted">intent: not listed</span><span>${rms} ms</span></div>
+        <div class="reply-card soft">I don't see <span class="query-echo">${safeQ}</span> listed in this public portfolio, so I won't guess. Here's what I can answer—or reach out directly:${renderActions([
+          ...starter,
+          {label:'Email ↗',href:'mailto:mowlidharanarumugam@gmail.com'}
+        ])}</div>`;
+      wireBtns();return;
+    }
+    const top=hits[0].score;
+    res.innerHTML=`<div class="stat"><span>top ${hits.length} of ${chunks.length} public chunks · cited</span><span>${rms} ms</span></div>`+
+      hits.map((h,k)=>{
+        const pct=Math.min(99,Math.round(h.score/top*100*Math.min(1,top*2.2+.4)));
+        return `<div class="hit" style="animation-delay:${k*80}ms"><div class="src"><span>[${k+1}] ${chunks[h.i][0]}</span><span>rel ${pct}%</span></div><p>${hl(chunks[h.i][1],set)}</p><div class="rel"><b data-w="${pct}"></b></div></div>`;
+      }).join('');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.rel b',res).forEach(b=>b.style.width=b.dataset.w+'%')));
+  };
+
+  if(reducedMotion()){paint();return;}
+  res.innerHTML=`<div class="trace-pipe"><span class="trace-step on">1. intent</span><span>→</span><span class="trace-step" id="ts2">2. retrieve</span><span>→</span><span class="trace-step" id="ts3">3. verify</span></div><div class="trace-bar"></div>`;
+  setTimeout(()=>{if(run!==askSeq)return;$('.trace-step',res)?.classList.replace('on','done');$('#ts2')?.classList.add('on');},95);
+  setTimeout(()=>{if(run!==askSeq)return;$('#ts2')?.classList.replace('on','done');$('#ts3')?.classList.add('on');},190);
+  setTimeout(paint,295);
+}
+
+const suggested=[
+  'Hello',
+  'Public case files?',
+  'Financial chatbot report?',
+  'Core AI stack?',
+  'Why no job details?',
+  'Contact details?'
+];
+$('#qf').onsubmit=e=>{
+  e.preventDefault();
+  $$('.q').forEach(b=>b.classList.remove('active'));
+  ask($('#qi').value);
+};
+suggested.forEach(q=>{
+  const b=document.createElement('button');b.type='button';b.className='q';b.textContent=q;
+  b.onclick=()=>{
+    $$('.q').forEach(x=>x.classList.toggle('active',x===b));
+    $('#qi').value=q;ask(q);
+  };
+  $('#qs').appendChild(b);
+});
+
+/* ---------- WATERFALL ---------- */
+const ticks=[
+  {m:0,label:"Nov '23",cls:'first'},
+  {m:7,label:"Jun '24",cls:'hide-sm'},
+  {m:14,label:"Jan '25"},
+  {m:21,label:"Aug '25",cls:'hide-sm'},
+  {m:28,label:"Mar '26"},
+  {m:38,label:'Present',cls:'last'}
+];
+const axis=$('#axis');
+ticks.forEach(t=>{
+  const sp=document.createElement('span');
+  sp.textContent=t.label;
+  sp.style.left=`${(t.m/TOTAL_MONTHS)*100}%`;
+  if(t.cls)sp.className=t.cls;
+  axis.appendChild(sp);
+});
+
+const rowsEl=$('#rows');
+jobs.forEach((j,idx)=>{
+  const row=document.createElement('div');
+  row.className='row'+(j.current?' current':'');
+  const left=(j.s/TOTAL_MONTHS)*100;
+  const width=((j.e-j.s)/TOTAL_MONTHS)*100;
+  const extraCls=j.cls?' '+j.cls:'';
+  row.innerHTML=`<div class="lab"><b>${j.name}</b><span class="role">${j.role}</span></div><div class="track"><div class="span${extraCls}" style="left:${left}%;width:${width}%;transition-delay:${idx*90}ms">${j.label}</div></div>`;
+  rowsEl.appendChild(row);
+});
+
+/* ---------- SKILLS MATRIX ---------- */
+const sg=$('#sg');
+Object.entries(skills).forEach(([cat,list])=>{
+  const col=document.createElement('div');
+  col.innerHTML=`<h4>${cat}</h4>`;
+  list.forEach(sk=>{
+    const item=document.createElement('div');
+    item.className='sk';
+    item.textContent=sk;
+    col.appendChild(item);
+  });
+  sg.appendChild(col);
+});
+
+/* ---------- CASE FILES + ANIMATED FILTERS ---------- */
+const cats=['All',...new Set(projects.map(p=>p.cat))];
+const filterBar=$('#filters');
+cats.forEach(cat=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='fbtn'+(cat==='All'?' on':'');
+  b.textContent=cat;
+  b.onclick=()=>{
+    $$('.fbtn',filterBar).forEach(x=>x.classList.toggle('on',x===b));
+    let delay=0;
+    $$('.case').forEach(card=>{
+      const show=cat==='All'||card.dataset.cat===cat;
+      card.classList.remove('anim-in');
+      card.classList.toggle('hide',!show);
+      if(show){
+        void card.offsetWidth;
+        card.style.animationDelay=`${delay*70}ms`;
+        card.classList.add('anim-in');
+        delay++;
+      }
+    });
+  };
+  filterBar.appendChild(b);
+});
+
+const pg=$('#pg');
+projects.forEach((p,idx)=>{
+  const card=document.createElement('article');
+  card.className='case';card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-expanded','false');
+  card.dataset.id=p.id;card.dataset.cat=p.cat;
+  const linkHtml=p.link?`<a class="case-link" href="${p.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${p.linkLabel||'View link'} ↗</a>`:'';
+  const resHtml=p.res?`<span class="res">${p.res}</span>`:'';
+  card.innerHTML=`<span class="pm" aria-hidden="true">+</span>
+    <div class="id">${p.id} · ${p.cat.toUpperCase()}</div>
+    <h3>${p.name}</h3>
+    <p>${p.p}</p>
+    <div class="more"><div class="more-inner"><div>${p.more}${resHtml}${linkHtml}</div></div></div>
+    <div class="case-foot"><div class="tg">${p.tg}</div><span class="toggle-hint">open file</span></div>`;
+  const toggle=()=>{
+    const open=card.classList.toggle('open');
+    card.setAttribute('aria-expanded',open?'true':'false');
+    $('.toggle-hint',card).textContent=open?'close file':'open file';
+  };
+  card.onclick=toggle;
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}};
+  card.style.animationDelay=`${idx*80}ms`;
+  pg.appendChild(card);
+});
+
+/* ---------- SCROLL REVEAL ---------- */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        $$('.case',e.target).forEach(c=>c.classList.add('anim-in'));
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  $$('.reveal').forEach(el=>io.observe(el));
+}else{
+  $$('.reveal').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
